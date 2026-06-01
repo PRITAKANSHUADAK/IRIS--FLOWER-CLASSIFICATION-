@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction{% endblock %}
+
+{% block content %}
+<section class="prediction-section">
+    <div class="prediction-header">
+        <h1 class="page-title">Species Prediction</h1>
+        <p class="page-subtitle">Enter flower measurements to predict the Iris species</p>
+    </div>
+
+    <div class="prediction-container">
+        <div class="input-panel glass-card">
+            <h2 class="card-title">Input Features</h2>
+            <p class="card-description">Provide measurements in centimeters</p>
+
+            <form id="predictionForm" class="prediction-form">
+                <div class="feature-group">
+                    <h3 class="feature-group-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 3v18M3 12h18"/>
+                        </svg>
+                        Sepal Measurements
+                    </h3>
+
+                    <div class="input-grid">
+                        <div class="input-wrapper">
+                            <label for="sepal_length">Sepal Length (cm)</label>
+                            <div class="input-field">
+                                <input type="number" id="sepal_length" name="sepal_length"
+                                       step="0.1" min="0" max="10" placeholder="4.0 - 8.0" required>
+                                <span class="input-unit">cm</span>
+                            </div>
+                        </div>
+
+                        <div class="input-wrapper">
+                            <label for="sepal_width">Sepal Width (cm)</label>
+                            <div class="input-field">
+                                <input type="number" id="sepal_width" name="sepal_width"
+                                       step="0.1" min="0" max="5" placeholder="2.0 - 5.0" required>
+                                <span class="input-unit">cm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-group">
+                    <h3 class="feature-group-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        Petal Measurements
+                    </h3>
+
+                    <div class="input-grid">
+                        <div class="input-wrapper">
+                            <label for="petal_length">Petal Length (cm)</label>
+                            <div class="input-field">
+                                <input type="number" id="petal_length" name="petal_length"
+                                       step="0.1" min="0" max="10" placeholder="1.0 - 7.0" required>
+                                <span class="input-unit">cm</span>
+                            </div>
+                        </div>
+
+                        <div class="input-wrapper">
+                            <label for="petal_width">Petal Width (cm)</label>
+                            <div class="input-field">
+                                <input type="number" id="petal_width" name="petal_width"
+                                       step="0.1" min="0" max="3" placeholder="0.1 - 3.0" required>
+                                <span class="input-unit">cm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="predictBtn">
+                    <span>Predict Species</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <div class="result-panel glass-card">
+            <h2 class="card-title">Prediction Result</h2>
+
+            <div id="resultPlaceholder" class="result-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                    <path d="M12 17h.01"/>
+                </svg>
+                <p>Enter measurements and click predict to see results</p>
+            </div>
+
+            <div id="resultContent" class="result-content hidden">
+                <div class="species-result">
+                    <div id="speciesIcon" class="species-icon"></div>
+                    <div id="speciesName" class="species-name"></div>
+                </div>
+
+                <div class="confidence-section">
+                    <div class="confidence-header">
+                        <span>Confidence Score</span>
+                        <span id="confidenceValue" class="confidence-value"></span>
+                    </div>
+                    <div class="confidence-bar">
+                        <div id="confidenceFill" class="confidence-fill"></div>
+                    </div>
+                </div>
+
+                <div class="probabilities-section">
+                    <h3>Probability Distribution</h3>
+                    <div id="probabilityChart" class="probability-bars">
+                        <div class="prob-item">
+                            <span class="prob-label">Setosa</span>
+                            <div class="prob-bar-container">
+                                <div id="setosaBar" class="prob-bar setosa-color"></div>
+                            </div>
+                            <span id="setosaProb" class="prob-value">0%</span>
+                        </div>
+                        <div class="prob-item">
+                            <span class="prob-label">Versicolor</span>
+                            <div class="prob-bar-container">
+                                <div id="versicolorBar" class="prob-bar versicolor-color"></div>
+                            </div>
+                            <span id="versicolorProb" class="prob-value">0%</span>
+                        </div>
+                        <div class="prob-item">
+                            <span class="prob-label">Virginica</span>
+                            <div class="prob-bar-container">
+                                <div id="virginicaBar" class="prob-bar virginica-color"></div>
+                            </div>
+                            <span id="virginicaProb" class="prob-value">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="errorContent" class="error-content hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M15 9l-6 6M9 9l6 6"/>
+                </svg>
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-panel glass-card">
+        <h3 class="info-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4M12 8h.01"/>
+            </svg>
+            Feature Reference Guide
+        </h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <strong>Sepal:</strong> The outer protective part of the flower
+            </div>
+            <div class="info-item">
+                <strong>Petal:</strong> The colorful inner part of the flower
+            </div>
+            <div class="info-item">
+                <strong>Length:</strong> Measurement from base to tip
+            </div>
+            <div class="info-item">
+                <strong>Width:</strong> Measurement at the widest point
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+{% endblock %}

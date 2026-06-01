@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="gradient-text">Iris Flower</span>
+            <br>Classification
+        </h1>
+        <p class="hero-subtitle">
+            Machine Learning powered species prediction using Random Forest Classifier
+        </p>
+
+        <div class="hero-stats">
+            <div class="stat-card glass-card">
+                <div class="stat-value">150</div>
+                <div class="stat-label">Training Samples</div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Species</div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-value">4</div>
+                <div class="stat-label">Features</div>
+            </div>
+        </div>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('prediction_page') }}" class="btn btn-primary">
+                <span>Start Prediction</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+            <a href="{{ url_for('dashboard_page') }}" class="btn btn-secondary">
+                View Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="iris-illustration glass-card">
+            <div class="flower-container">
+                <div class="flower petal-set-1">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                </div>
+                <div class="flower petal-set-2">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                </div>
+                <div class="center"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <h2 class="section-title">How It Works</h2>
+
+    <div class="features-grid">
+        <div class="feature-card glass-card">
+            <div class="feature-icon gradient-bg-teal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M2 12h20"/>
+                    <circle cx="12" cy="12" r="4"/>
+                </svg>
+            </div>
+            <h3>Input Features</h3>
+            <p>Enter sepal and petal measurements in centimeters</p>
+        </div>
+
+        <div class="feature-card glass-card">
+            <div class="feature-icon gradient-bg-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <path d="M3 9h18M9 21V9"/>
+                </svg>
+            </div>
+            <h3>ML Analysis</h3>
+            <p>Random Forest model processes your input data</p>
+        </div>
+
+        <div class="feature-card glass-card">
+            <div class="feature-icon gradient-bg-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <path d="M22 4L12 14.01l-3-3"/>
+                </svg>
+            </div>
+            <h3>Get Results</h3>
+            <p>View predicted species with confidence score</p>
+        </div>
+    </div>
+</section>
+
+<section class="species-section">
+    <h2 class="section-title">Iris Species</h2>
+
+    <div class="species-grid">
+        <div class="species-card glass-card">
+            <div class="species-badge setosa">Setosa</div>
+            <p>Small flowers with distinctive characteristics. Found in northern temperate regions.</p>
+        </div>
+
+        <div class="species-card glass-card">
+            <div class="species-badge versicolor">Versicolor</div>
+            <p>Medium-sized flowers native to North America. Blue to purple coloring.</p>
+        </div>
+
+        <div class="species-card glass-card">
+            <div class="species-badge virginica">Virginica</div>
+            <p>Largest flowers of the three species. Native to eastern North America.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

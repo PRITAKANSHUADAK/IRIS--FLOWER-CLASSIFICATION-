@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="dashboard-header">
+        <h1 class="page-title">Model Dashboard</h1>
+        <p class="page-subtitle">Performance metrics and dataset insights</p>
+    </div>
+
+    <div class="metrics-grid">
+        <div class="metric-card glass-card">
+            <div class="metric-icon gradient-bg-teal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <path d="M22 4L12 14.01l-3-3"/>
+                </svg>
+            </div>
+            <div class="metric-content">
+                <h3 class="metric-label">Model Accuracy</h3>
+                <div id="accuracyValue" class="metric-value">--</div>
+            </div>
+        </div>
+
+        <div class="metric-card glass-card">
+            <div class="metric-icon gradient-bg-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </div>
+            <div class="metric-content">
+                <h3 class="metric-label">Total Samples</h3>
+                <div id="totalSamples" class="metric-value">--</div>
+            </div>
+        </div>
+
+        <div class="metric-card glass-card">
+            <div class="metric-icon gradient-bg-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+            </div>
+            <div class="metric-content">
+                <h3 class="metric-label">Model Type</h3>
+                <div class="metric-value">Random Forest</div>
+            </div>
+        </div>
+
+        <div class="metric-card glass-card">
+            <div class="metric-icon gradient-bg-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <div class="metric-content">
+                <h3 class="metric-label">Estimators</h3>
+                <div class="metric-value">100 Trees</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="chart-panel glass-card">
+            <h2 class="card-title">Species Distribution</h2>
+            <p class="card-description">Dataset class balance overview</p>
+            <div class="chart-container">
+                <canvas id="speciesChart"></canvas>
+            </div>
+        </div>
+
+        <div class="stats-panel glass-card">
+            <h2 class="card-title">Feature Statistics</h2>
+            <p class="card-description">Dataset measurements summary</p>
+
+            <div id="statsContent" class="stats-content">
+                <div class="loading-spinner"></div>
+                <p>Loading statistics...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-panel glass-card">
+        <h2 class="card-title">Feature Analysis</h2>
+        <p class="card-description">Comparison across species</p>
+
+        <div class="chart-grid">
+            <div class="chart-wrapper">
+                <canvas id="sepalLengthChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="sepalWidthChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="petalLengthChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="petalWidthChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
